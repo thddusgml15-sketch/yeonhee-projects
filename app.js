@@ -110,11 +110,14 @@
       h('h2', { class: 'room-title' }, f.title),
       f.desc ? h('p', { class: 'room-desc' }, f.desc) : null);
 
+    if (f.image) {
+      info.append(h('img', { class: 'room-image', src: f.image, alt: f.imageAlt || f.title, width: '592', height: '592', decoding: 'async' }));
+    }
     if (links.length) {
       info.append(h('ul', { class: 'links' }, links.map((l) => h('li', null, extLink('', l.url, h('span', null, l.title), arrow())))));
     } else if (!f.soon && isUrl(f.url)) {
       info.append(extLink('open-btn', f.url, '열기', arrow()));
-    } else {
+    } else if (!f.image) {
       info.append(h('p', { class: 'soon' }, '준비 중'));
     }
 
@@ -176,6 +179,8 @@
         h('ul', { class: 'dir-sub' }, links.map((l) => h('li', null, extLink('dir-row', l.url, h('span', null, l.title), arrow())))));
     } else if (!f.soon && isUrl(f.url)) {
       row = h('li', null, extLink('dir-row', f.url, h('span', null, f.title), arrow()));
+    } else if (f.image) {
+      row = h('li', null, h('a', { class: 'dir-row', href: f.image, target: '_blank', rel: 'noopener' }, h('span', null, f.title), arrow(), newTab()));
     } else {
       row = h('li', null, h('div', { class: 'dir-row is-soon' }, h('span', null, f.title), h('span', null, '준비 중')));
     }

@@ -12,6 +12,7 @@
      url   : "열기" 버튼 주소 (https:// 로 시작)
      soon  : true 로 적으면 "열기" 대신 "준비 중"이 보여요
      links : 링크를 여러 개 보여 주고 싶을 때 (B1 보고서처럼)
+     image : 방에 보여 줄 그림 파일 (R층 QR코드처럼), imageAlt 에 그림 설명
 
    새 층 복사용 예시 ↓ (앞의 // 를 지우고 쓰세요)
    // { label: "6", title: "결과물 이름", desc: "짧은 설명", url: "https://..." },
@@ -70,7 +71,8 @@ window.TOWER = {
     {
       label: "R",
       title: "QR코드",
-      soon: true
+      image: "qr.png", // https://yeonhee-projects.vercel.app/ 로 연결돼요
+      imageAlt: "이 페이지(yeonhee-projects.vercel.app)로 연결되는 QR코드"
     }
   ]
 };

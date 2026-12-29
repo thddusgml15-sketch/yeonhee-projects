@@ -168,6 +168,17 @@ a { color: inherit; }
 .open-btn .ico { width: 16px; height: 16px; stroke-width: 1.6; }
 .soon { margin-top: 24px; font-size: 14px; color: var(--muted); }
 
+/* QR코드: 다크 모드에서도 흰 바탕과 여백을 그대로 둬요 (색 반전 없음) */
+.room-image {
+  display: block;
+  width: clamp(150px, 44vw, 220px);
+  height: auto;
+  margin-top: 20px;
+  background: #fff;
+  image-rendering: pixelated;
+  filter: none;
+}
+
 /* B1 보고서 목록 */
 .links { list-style: none; margin: 20px 0 0; padding: 0; width: 100%; border-top: 1px solid var(--line); }
 .links a {
