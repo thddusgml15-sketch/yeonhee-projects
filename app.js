@@ -71,6 +71,44 @@
   if (T.owner) $('#owner').textContent = T.owner;
   if (T.subtitle) $('#subtitle').textContent = T.subtitle;
 
+  /* ---------- 이메일 (누르면 메일 쓰기, 옆에 복사 버튼) ---------- */
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      // 오래된 브라우저용 예비 방법
+      const ta = h('textarea', { readonly: true, style: 'position:fixed;opacity:0;top:0;left:0' });
+      ta.value = text;
+      document.body.append(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+  }
+
+  function fillContact(box, email) {
+    let timer = null;
+    const btn = h('button', { class: 'copy-btn', type: 'button', 'aria-label': '이메일 주소 복사' }, '복사');
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(email);
+      btn.textContent = ok ? '복사됨' : '복사 안 됨';
+      els.status.textContent = ok ? '이메일 주소를 복사했어요' : '복사하지 못했어요';
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = '복사'; }, 1600);
+    });
+    box.replaceChildren(h('a', { class: 'mail', href: `mailto:${email}` }, email), btn);
+    box.hidden = false;
+  }
+
+  const email = typeof T.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(T.email.trim()) ? T.email.trim() : '';
+  if (email) {
+    fillContact($('#contactTop'), email);
+    fillContact($('#contactDir'), email);
+  }
+
   /* ---------- 층 버튼 ---------- */
   let current = Math.max(0, floors.findIndex((f) => String(f.label) === String(T.startFloor)));
   let lit = -1;      // 주황색으로 켜진 버튼 (누른 층)

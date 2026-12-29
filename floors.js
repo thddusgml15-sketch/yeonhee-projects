@@ -21,6 +21,7 @@
 window.TOWER = {
   owner: "송연희",
   subtitle: "Projects, 2026",
+  email: "thddusgml15@gmail.com", // 맨 위와 "전체 보기" 맨 아래에 보여요. 지우면 둘 다 사라져요
   startFloor: "1", // 처음 화면에서 엘리베이터가 서 있는 층
 
   floors: [
