@@ -65,7 +65,7 @@ window.TOWER = {
       label: "5",
       title: "AI 영상",
       desc: "유튜브 쇼츠",
-      soon: true // 주소가 생기면 이 줄을 지우고 url: "https://..." 를 넣으세요
+      url: "https://www.youtube.com/shorts/1MlTcSA6LYo"
     },
     {
       label: "R",
